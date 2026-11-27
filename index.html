@@ -3,53 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>बोल-किसान और व्यापार (Voice-First Assistant)</title>
+    <title>किसान और व्यापार (Voice-First Assistant)</title>
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
         body { margin: 0; padding: 0; background-color: #f0f4f1; color: #1e293b; }
-        header { background: linear-gradient(135deg, #15803d, #166534); color: white; padding: 20px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        header { background: linear-gradient(135deg, #15803d, #166534); color: white; padding: 20px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
         header h1 { margin: 0; font-size: 22px; }
         header p { margin: 5px 0 0; font-size: 13px; opacity: 0.9; }
+        .container { max-width: 500px; margin: 20px auto; padding: 0 15px 40px; }
         
-        .container { max-width: 500px; margin: 20px auto; padding: 0 15px; }
-        
+        /* Tabs */
         .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
         .tab-btn { flex: 1; padding: 12px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; background: #e2e8f0; color: #475569; transition: 0.3s; }
         .tab-btn.active { background: #15803d; color: white; box-shadow: 0 4px 8px rgba(21, 128, 61, 0.3); }
         
-        .mic-box { background: white; padding: 25px 20px; border-radius: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
-        .mic-btn { width: 80px; height: 80px; border-radius: 50%; border: none; background: #16a34a; color: white; font-size: 32px; cursor: pointer; box-shadow: 0 6px 15px rgba(22, 163, 74, 0.4); transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; }
+        /* Mic Box */
+        .mic-box { background: white; padding: 22px 18px; border-radius: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); margin-bottom: 20px; }
+        .mic-btn { width: 75px; height: 75px; border-radius: 50%; border: none; background: #16a34a; color: white; font-size: 30px; cursor: pointer; box-shadow: 0 6px 15px rgba(22, 163, 74, 0.4); transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; }
         .mic-btn.listening { background: #dc2626; animation: pulse 1.2s infinite; }
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .status-text { margin-top: 10px; font-size: 14px; font-weight: 600; color: #334155; }
+        .spoken-text { margin-top: 6px; font-size: 15px; color: #15803d; font-style: italic; min-height: 20px; }
+        .hint-box { background: #fef9c3; border: 1px solid #fde047; color: #854d0e; padding: 10px; border-radius: 10px; font-size: 12px; margin-top: 12px; line-height: 1.4; }
         
-        .status-text { margin-top: 12px; font-size: 14px; font-weight: 600; color: #334155; }
-        .spoken-text { margin-top: 8px; font-size: 15px; color: #15803d; font-style: italic; min-height: 22px; }
-        .hint-box { background: #fef9c3; border: 1px solid #fde047; color: #854d0e; padding: 10px; border-radius: 10px; font-size: 12px; margin-top: 15px; }
-
-        .card { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 12px; }
-        .khata-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding: 10px 0; }
+        /* Cards & Lists */
+        .card { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); margin-bottom: 15px; }
+        .summary-bar { background: #dcfce7; color: #166534; padding: 12px 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 15px; border: 1px solid #bbf7d0; }
+        .khata-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding: 12px 0; }
         .khata-item:last-child { border-bottom: none; }
         .khata-name { font-weight: bold; font-size: 16px; color: #0f172a; }
-        .khata-desc { font-size: 13px; color: #64748b; }
+        .khata-desc { font-size: 13px; color: #64748b; margin-top: 2px; }
+        .khata-right { text-align: right; display: flex; align-items: center; gap: 10px; }
         .khata-amt { font-weight: bold; font-size: 16px; color: #dc2626; }
+        .del-btn { background: #f1f5f9; border: none; color: #64748b; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        .clear-btn { background: #fee2e2; color: #dc2626; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; float: right; font-weight: 600; }
         
-        .answer-box { background: #dcfce7; border-left: 5px solid #15803d; padding: 15px; border-radius: 10px; font-size: 15px; color: #14532d; display: none; margin-bottom: 15px; }
-        .clear-btn { background: #fee2e2; color: #dc2626; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; float: right; }
+        /* Kisan Section */
+        .quick-btns { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .q-btn { flex: 1; min-width: 130px; padding: 10px; border: 1px solid #15803d; background: white; color: #15803d; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; transition: 0.2s; }
+        .q-btn.active-q, .q-btn:hover { background: #15803d; color: white; }
+        .answer-box { background: #dcfce7; border-left: 5px solid #15803d; padding: 15px; border-radius: 10px; font-size: 15px; color: #14532d; display: none; margin-bottom: 15px; line-height: 1.5; }
+        .info-card { border: 1px solid #e2e8f0; padding: 12px; border-radius: 12px; margin-bottom: 10px; background: #fafafa; }
+        .info-title { font-weight: bold; font-size: 15px; color: #15803d; display: flex; justify-content: space-between; }
+        .info-detail { font-size: 13px; color: #334155; margin-top: 5px; line-height: 1.4; }
+        .badge { background: #fef08a; color: #854d0e; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>🌾 बोल-किसान और व्यापार</h1>
-    <p>आपकी आवाज़, आपका डिजिटल सहायक</p>
+    <h1>🌾 किसान और व्यापार</h1>
+    <p>आपकी आवाज़, आपका डिजिटल सहायक (Voice-First)</p>
 </header>
 
 <div class="container">
+    <!-- मुख्य टैब्स -->
     <div class="tabs">
-        <button class="tab-btn active" id="tab-dukan" onclick="switchMode('dukan')">🏪 दुकानदार खाता</button>
-        <button class="tab-btn" id="tab-kisan" onclick="switchMode('kisan')">🚜 किसान जानकारी</button>
+        <button class="tab-btn active" id="tab-dukan" onclick="switchTab('dukan')">🏪 दुकानदार खाता</button>
+        <button class="tab-btn" id="tab-kisan" onclick="switchTab('kisan')">🚜 किसान जानकारी</button>
     </div>
 
+    <!-- वॉइस माइक बॉक्स -->
     <div class="mic-box">
         <button class="mic-btn" id="mic-btn" onclick="startListening()">🎤</button>
         <div class="status-text" id="status-text">बोलने के लिए माइक दबाएं</div>
@@ -59,159 +73,67 @@
         </div>
     </div>
 
-    <!-- किसान जवाब बॉक्स -->
-    <div class="answer-box" id="kisan-answer"></div>
-
-    <!-- दुकानदार खाता लिस्ट -->
-    <div class="card" id="dukan-section">
-        <div style="overflow: hidden; margin-bottom: 10px;">
-            <b style="font-size: 16px;">📒 उधार और बिक्री रजिस्टर</b>
-            <button class="clear-btn" onclick="clearKhata()">साफ़ करें</button>
+    <!-- 1. दुकानदार खाता सेक्शन -->
+    <div id="dukan-section">
+        <div class="summary-bar">
+            <span>💰 कुल बाकी उधार:</span>
+            <span id="total-udhar" style="font-size: 18px;">₹0</span>
         </div>
-        <div id="khata-list"></div>
+
+        <div class="card">
+            <div style="overflow: hidden; margin-bottom: 12px;">
+                <b style="font-size: 16px;">📒 उधार और बिक्री रजिस्टर</b>
+                <button class="clear-btn" onclick="clearAllKhata()">सब साफ़ करें</button>
+            </div>
+            <div id="khata-list"></div>
+        </div>
+    </div>
+
+    <!-- 2. किसान जानकारी सेक्शन -->
+    <div id="kisan-section" style="display: none;">
+        <!-- वॉइस से पूछे गए सवाल का जवाब -->
+        <div class="answer-box" id="kisan-answer"></div>
+
+        <!-- तुरंत देखने के लिए बटन -->
+        <div class="quick-btns">
+            <button class="q-btn active-q" id="btn-mandi" onclick="showKisanCategory('mandi')">🌾 आज के मंडी भाव</button>
+            <button class="q-btn" id="btn-subsidy" onclick="showKisanCategory('subsidy')">🏛️ सरकारी सब्सिडी</button>
+        </div>
+
+        <!-- डेटा लिस्ट बॉक्स -->
+        <div class="card" id="kisan-data-list"></div>
     </div>
 </div>
 
 <script>
-    let currentMode = 'dukan';
-    let khataData = JSON.parse(localStorage.getItem('bolKhata')) || [
-        { name: 'सुरेश कुमार', amount: '1200', item: 'बीज और यूरिया', date: 'आज' }
+    // ==========================================
+    // 1. यहीं से आप आगे और नया डेटा जोड़ सकते हैं!
+    // ==========================================
+
+    // फसलों के मंडी भाव (नया जोड़ने के लिए नीचे एक लाइन कॉपी करें)
+    const fasalData = [
+        { name: "गेहूं (Wheat)", keywords: ["गेहूं", "gehu", "wheat"], price: "₹2,425 / क्विंटल", info: "न्यूनतम समर्थन मूल्य (MSP) ₹2,425 है। मंडी में अच्छी आवक।" },
+        { name: "धान (Paddy)", keywords: ["धान", "चावल", "dhan", "paddy"], price: "₹2,300 / क्विंटल", info: "सामान्य धान ₹2,300 और ग्रेड-A धान ₹2,320 प्रति क्विंटल।" },
+        { name: "मक्का (Maize)", keywords: ["मक्का", "makka", "maize"], price: "₹2,150 / क्विंटल", info: "सूखे मक्के की मांग अच्छी है, भाव ₹2,050 से ₹2,200 तक।" },
+        { name: "सरसों (Mustard)", keywords: ["सरसों", "sarson", "mustard"], price: "₹5,650 / क्विंटल", info: "तेल मिलों की मांग से सरसों के भाव में तेजी बनी हुई है।" },
+        { name: "आलू (Potato)", keywords: ["आलू", "aloo", "potato"], price: "₹1,400 / क्विंटल", info: "कोल्ड स्टोरेज से निकासी सामान्य, थोक भाव ₹14/किलो।" },
+        { name: "प्याज (Onion)", keywords: ["प्याज", "pyaj", "onion"], price: "₹2,600 / क्विंटल", info: "अच्छी क्वालिटी के लाल प्याज का भाव ₹2,500 से ₹2,800 तक।" }
+        // नया जोड़ने का तरीका: { name: "चना (Gram)", keywords: ["चना", "chana"], price: "₹5,440 / क्विंटल", info: "यहाँ जानकारी लिखें।" },
     ];
 
-    function switchMode(mode) {
-        currentMode = mode;
-        document.getElementById('tab-dukan').classList.toggle('active', mode === 'dukan');
-        document.getElementById('tab-kisan').classList.toggle('active', mode === 'kisan');
-        
-        if (mode === 'dukan') {
-            document.getElementById('dukan-section').style.display = 'block';
-            document.getElementById('kisan-answer').style.display = 'none';
-            document.getElementById('hint-box').innerHTML = '💡 <b>उदाहरण बोलें:</b> "रमेश के नाम 500 रुपये खाद के लिखो"';
-        } else {
-            document.getElementById('dukan-section').style.display = 'none';
-            document.getElementById('hint-box').innerHTML = '💡 <b>उदाहरण पूछें:</b> "गेहूं का मंडी भाव क्या है?" या "मौसम कैसा रहेगा?"';
-        }
-    }
+    // सरकारी सब्सिडी और योजनाएं (नया जोड़ने के लिए नीचे एक ब्लॉक कॉपी करें)
+    const subsidyData = [
+        { name: "सोलर पंप सब्सिडी (PM-KUSUM)", keywords: ["सोलर", "पंप", "solar", "kusum"], benefit: "60% से 80% तक छूट", info: "खेत में सोलर पंप लगवाने पर केंद्र और राज्य सरकार मिलकर 80% तक सब्सिडी देती हैं। आधार और जमीन के कागज जरूरी।" },
+        { name: "कृषि यंत्र सब्सिडी (ट्रैक्टर/रोटावेटर)", keywords: ["ट्रैक्टर", "रोटावेटर", "यंत्र", "machine", "tractor"], benefit: "40% से 50% तक छूट", info: "रोटावेटर, थ्रेशर और रीपर खरीदने पर अनुसूचित जाति/जनजाति और छोटे किसानों को 50% तक अनुदान मिलता है।" },
+        { name: "पीएम किसान सम्मान निधि", keywords: ["सम्मान निधि", "पीएम किसान", "6000", "pm kisan"], benefit: "₹6,000 सालाना", info: "हर साल 3 किस्तों में ₹2,000-₹2,000 सीधे बैंक खाते में आते हैं। ई-केवाईसी (e-KYC) होना अनिवार्य है।" },
+        { name: "किसान क्रेडिट कार्ड (KCC)", keywords: ["केसीसी", "लोन", "कर्ज", "kcc", "loan"], benefit: "सिर्फ 4% ब्याज पर लोन", info: "खाद-बीज के लिए ₹3 लाख तक का लोन सस्ते ब्याज पर मिलता है। समय पर चुकाने पर 3% की अतिरिक्त छूट।" },
+        { name: "प्रधानमंत्री फसल बीमा योजना", keywords: ["बीमा", "फसल बीमा", "bima", "insurance"], benefit: "नुकसान की पूरी भरपाई", info: "बाढ़, सूखा या ओलावृष्टि से फसल खराब होने पर बीमा कंपनी से मुआवजा मिलता है। प्रीमियम मात्र 1.5% से 2% है।" }
+        // नया जोड़ने का तरीका: { name: "योजना का नाम", keywords: ["कीवर्ड1", "कीवर्ड2"], benefit: "कितना लाभ", info: "पूरी जानकारी यहाँ लिखें।" },
+    ];
 
-    function speakHindi(text) {
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'hi-IN';
-            utterance.rate = 0.95;
-            window.speechSynthesis.speak(utterance);
-        }
-    }
-
-    function startListening() {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) {
-            alert("माफ़ करें, आपका ब्राउज़र वॉइस सपोर्ट नहीं करता। कृपया Google Chrome इस्तेमाल करें।");
-            return;
-        }
-
-        const recognition = new SpeechRecognition();
-        recognition.lang = 'hi-IN';
-        recognition.interimResults = false;
-
-        const micBtn = document.getElementById('mic-btn');
-        const statusText = document.getElementById('status-text');
-        const spokenText = document.getElementById('spoken-text');
-
-        recognition.onstart = () => {
-            micBtn.classList.add('listening');
-            statusText.innerText = "सुन रहा हूँ... अब बोलिए";
-            spokenText.innerText = "";
-        };
-
-        recognition.onresult = (event) => {
-            const transcript = event.results[0][0].transcript;
-            spokenText.innerText = `"${transcript}"`;
-            processVoiceCommand(transcript);
-        };
-
-        recognition.onerror = () => {
-            statusText.innerText = "आवाज़ साफ़ नहीं आई, फिर से प्रयास करें";
-            micBtn.classList.remove('listening');
-        };
-
-        recognition.onend = () => {
-            micBtn.classList.remove('listening');
-            statusText.innerText = "बोलने के लिए माइक दबाएं";
-        };
-
-        recognition.start();
-    }
-
-    function processVoiceCommand(text) {
-        if (currentMode === 'dukan') {
-            // रकम निकालना
-            const amountMatch = text.match(/\d+/);
-            const amount = amountMatch ? amountMatch[0] : '100';
-            
-            // नाम निकालना (पहला शब्द या 'के नाम' से पहले)
-            let name = "ग्राहक";
-            if (text.includes("के नाम")) {
-                name = text.split("के नाम")[0].trim();
-            } else {
-                name = text.split(" ")[0];
-            }
-
-            // सामान निकालना
-            let item = "सामान / उधार";
-            if (text.includes("खाद")) item = "खाद";
-            else if (text.includes("बीज")) item = "बीज";
-            else if (text.includes("राशन") || text.includes("किराना")) item = "किराना सामान";
-            else if (text.includes("दवा")) item = "कीटनाशक दवा";
-
-            khataData.unshift({ name: name, amount: amount, item: item, date: 'अभी' });
-            localStorage.setItem('bolKhata', JSON.stringify(khataData));
-            renderKhata();
-
-            const reply = `${name} के नाम ${amount} रुपये ${item} के खाते में लिख दिए गए हैं।`;
-            speakHindi(reply);
-        } else {
-            const answerBox = document.getElementById('kisan-answer');
-            answerBox.style.display = 'block';
-            let reply = "";
-
-            if (text.includes("गेहूं") || text.includes("मंडी") || text.includes("भाव")) {
-                reply = "🌾 आज स्थानीय मंडी में गेहूं का भाव ₹2,425 प्रति क्विंटल और धान का भाव ₹2,300 प्रति क्विंटल है।";
-            } else if (text.includes("मौसम") || text.includes("बारिश")) {
-                reply = "☀️ आज मौसम साफ रहेगा। तापमान 26°C है, अगले 3 दिनों तक बारिश की संभावना नहीं है।";
-            } else if (text.includes("योजना") || text.includes("किसान") || text.includes("पैसा")) {
-                reply = "🏛️ पीएम किसान सम्मान निधि योजना के तहत किसानों को हर साल ₹6,000 की सहायता तीन किस्तों में दी जाती है।";
-            } else {
-                reply = "🌾 जानकारी उपलब्ध है: आज मंडी में गेहूं ₹2,425/क्विंटल है और मौसम खेती के लिए अनुकूल है।";
-            }
-
-            answerBox.innerText = reply;
-            speakHindi(reply);
-        }
-    }
-
-    function renderKhata() {
-        const list = document.getElementById('khata-list');
-        list.innerHTML = khataData.map(entry => `
-            <div class="khata-item">
-                <div>
-                    <div class="khata-name">${entry.name}</div>
-                    <div class="khata-desc">${entry.item} • ${entry.date}</div>
-                </div>
-                <div class="khata-amt">₹${entry.amount}</div>
-            </div>
-        `).join('');
-    }
-
-    function clearKhata() {
-        khataData = [];
-        localStorage.setItem('bolKhata', JSON.stringify(khataData));
-        renderKhata();
-    }
-
-    renderKhata();
-</script>
-
-</body>
-</html>
-    
+    // ==========================================
+    // 2. ऐप का मुख्य लॉजिक (Code Logic)
+    // ==========================================
+    let currentTab = 'dukan';
+    let khataEntries = JSON.parse(localStorage.getItem('kisan_khata_data')) || [
+        { id: 1, name: "सुरेश कुमार", desc: "बीज और यूरिया", amount: 1200, date: "आज" },
