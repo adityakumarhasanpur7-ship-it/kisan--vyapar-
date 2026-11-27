@@ -73,7 +73,7 @@
         .mic-card {
             background: white;
             border-radius: 20px;
-            padding: 26px 18px;
+            padding: 24px 18px;
             text-align: center;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             margin-bottom: 18px;
@@ -133,6 +133,28 @@
             border-radius: 10px;
             font-size: 13px;
             font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .manual-box {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .manual-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .manual-box button {
+            background: #1b7a3d;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
         }
         .total-card {
             background-color: #dcfce7;
@@ -296,7 +318,6 @@
             <button id="tabKisan" class="tab-btn inactive" onclick="switchTab('kisan')">🚜 किसान जानकारी</button>
         </div>
 
-        <!-- दुकानदार खाता सेक्शन -->
         <div id="dukandarSection">
             <div class="mic-card">
                 <button id="micBtn" class="mic-btn" onclick="startVoice()">🎙️</button>
@@ -304,6 +325,10 @@
                 <div id="spokenText" class="spoken-box"></div>
                 <div class="example-box">
                     💡 उदाहरण बोलें: "रमेश के नाम 500 रुपये खाद के लिखो"
+                </div>
+                <div class="manual-box">
+                    <input type="text" id="manualInput" placeholder="या यहाँ लिखकर जोड़ें (जैसे: सुरेश 300 बीज)">
+                    <button onclick="addManual()">जोड़ें</button>
                 </div>
             </div>
 
@@ -313,18 +338,3 @@
             </div>
 
             <div class="register-card">
-                <div class="register-header">
-                    <h3>📒 उधार और बिक्री रजिस्टर</h3>
-                    <button class="clear-btn" onclick="clearAll()">सब साफ़ करें</button>
-                </div>
-                <ul id="entryList" class="entry-list">
-                    <li class="empty-msg">अभी कोई हिसाब दर्ज नहीं है। बोलकर जोड़ें!</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- किसान जानकारी, मंडी भाव और सरकारी योजना सेक्शन -->
-        <div id="kisanSection" class="kisan-section">
-            <div class="mic-card">
-                <button id="micBtnKisan" class="mic-btn" onclick="startVoiceKisan()">🎙️</button>
-                <div id="micStatusKisan" class="mic-status">योजना, सब्सिडी या फसल भाव पूछें</div>
